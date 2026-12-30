@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>3 minutes to 2027</title>
+<meta name="claude:search" content="A free 3D browser game set in a snowy yard between apartment blocks at night. The power is out at 23:57 on December 31, and the player has three minutes to find 12 electrical boxes and hold the levers until all 420 windows are lit. First-person walking game with keyboard, mouse and touch controls.">
+<meta name="description" content="It's 23:57 on December 31 and the whole yard is dark. Bring the light back before midnight. A free browser game.">
+<meta property="og:title" content="3 minutes to 2027">
+<meta property="og:description" content="It's 23:57 on December 31 and the whole yard is dark. Bring the light back before midnight.">
+<meta property="og:image" content="https://lateascent.github.io/3-minutes-to-2027/cover.jpg">
+<meta property="og:url" content="https://lateascent.github.io/3-minutes-to-2027/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0f1c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c3f94'/%3E%3Cpath d='M8 8h7v7H8zM17 8h7v7h-7zM8 17h7v7H8z' fill='%23ffc46b'/%3E%3Cpath d='M17 17h7v7h-7z' fill='%230a0f1c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-mode="menu">
+<canvas id="c" aria-label="A snowy yard between apartment blocks at night"></canvas>
+
+<div id="hud">
+  <div class="plate"><span id="clock">23:57:00</span></div>
+  <div class="count"><b id="lit">0</b><span>of <i id="total">420</i> windows</span></div>
+  <div id="marker"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 5 13.5h5.5L9 22l9.5-12.5H13z"/></svg><span id="dist"></span></div>
+  <p id="say" role="status"></p>
+  <button id="hold" type="button"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45"/><circle class="p" cx="50" cy="50" r="45" pathLength="1"/></svg><span class="k">E</span><span class="w">hold</span></button>
+  <div id="stick"><i id="knob"></i></div>
+</div>
+
+<main id="menu" class="screen">
+  <h1>3 minutes<br>to 2027</h1>
+  <p>The power is out in the whole yard. Find the 12 boxes and hold the lever until every window is lit.</p>
+  <button id="play" class="go" type="button">bring the light back</button>
+  <dl class="desk"><div><dt>WASD</dt><dd>walk</dd></div><div><dt>Shift</dt><dd>run</dd></div><div><dt>Mouse</dt><dd>look</dd></div><div><dt>E or click</dt><dd>hold the lever</dd></div></dl>
+  <p class="tch">Left thumb walks, right thumb looks. Hold the round button next to a box.</p>
+</main>
+
+<section id="pause" class="screen"><h2>paused</h2><button id="resume" class="go" type="button">keep going</button></section>
+
+<section id="over" class="screen">
+  <p class="big"><b id="score">0</b> of 420</p>
+  <p id="verdict"></p><p id="best"></p>
+  <div class="row"><button id="again" class="go" type="button">play again</button><a id="share" class="go alt" target="_blank" rel="noopener" href="https://x.com/intent/post">post my score</a></div>
+</section>
+
+<footer><a href="https://x.com/lateascent" target="_blank" rel="noopener">@lateascent</a><button id="mute" type="button">sound on</button></footer>
+<div id="load">loading the yard</div>
+<noscript>This game needs JavaScript.</noscript>
+<script type="module" src="game.js"></script>
+</body>
+</html>
